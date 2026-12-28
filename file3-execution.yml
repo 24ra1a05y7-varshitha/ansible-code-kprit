@@ -1,0 +1,10 @@
+---
+- name: this pb on usecase of dnf
+  hosts: all
+  become: yes
+  tasks:
+    - name: install apache webserver
+      ansible.builtin.yum:
+        name: httpd
+        state: absent
+
