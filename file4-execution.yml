@@ -1,0 +1,16 @@
+---
+- name: Start httpd webserver
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install apache webserver
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Start and enable httpd service
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+        
